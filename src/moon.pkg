@@ -2,3 +2,25 @@ import {
   "moonbitlang/core/math",
   "moonbitlang/core/string",
 }
+
+rule(
+  name: "plate",
+  command: ":embed --text -i $input -o $output --name plate_sample",
+)
+
+rule(
+  name: "assembly",
+  command: ":embed --text -i $input -o $output --name assembly_sample",
+)
+
+dev_build(
+  rule: "plate",
+  input: "../samples/plate.dxf",
+  output: "plate_fixture_test.mbt",
+)
+
+dev_build(
+  rule: "assembly",
+  input: "../samples/assembly.dxf",
+  output: "assembly_fixture_test.mbt",
+)

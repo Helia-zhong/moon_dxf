@@ -1,3 +1,4 @@
 /_build/
 /target/
 /.mooncakes/
+/src/*_fixture_test.mbt
