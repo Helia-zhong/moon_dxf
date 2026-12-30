@@ -11,9 +11,25 @@ pub fn polyline_points(Array[Vertex], closed~ : Bool) -> Array[Point2D]
 // Errors
 pub(all) suberror DxfError {
   InvalidDxf(Int32, String)
+  MissingBlock(String)
+  RecursiveBlock(String)
+  ExpansionLimit(String)
 }
 
 // Types and methods
+#derive(Eq)
+pub(all) struct Affine2D {
+  a : Double
+  b : Double
+  c : Double
+  d : Double
+  tx : Double
+  ty : Double
+}
+pub fn Affine2D::apply(Self, Point2D) -> Point2D
+pub fn Affine2D::compose(Self, Self) -> Self
+pub fn Affine2D::placement(Point2D, Point2D, Point2D, Double) -> Self
+
 #derive(Eq)
 pub(all) struct DxfBlock {
   name : String
@@ -28,6 +44,7 @@ pub(all) struct DxfDocument {
   blocks : Array[DxfBlock]
   entities : Array[DxfEntity]
 }
+pub fn DxfDocument::expand(Self) -> Array[PlacedEntity] raise DxfError
 pub fn DxfDocument::new() -> Self
 
 #derive(Eq)
@@ -74,6 +91,13 @@ type Lexer
 pub fn Lexer::from_lines(Iter[StringView]) -> Self
 pub fn Lexer::new(String) -> Self
 pub fn Lexer::next(Self) -> GroupCodePair? raise DxfError
+
+pub struct PlacedEntity {
+  entity : DxfEntity
+  layer : String
+  transform : Affine2D
+  visible : Bool
+}
 
 #derive(Eq)
 pub(all) struct Point2D {

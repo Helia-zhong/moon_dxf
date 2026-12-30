@@ -14,6 +14,21 @@ fn read_entity(record : Record) -> DxfEntity? raise DxfError {
     _ => "0"
   }
   match record.kind {
+    "INSERT" => {
+      let scale = Point2D::new(record.number_or(41, 1), record.number_or(42, 1))
+      guard scale.x != 0 && scale.y != 0 else {
+        raise InvalidDxf(record.line, "INSERT: zero scale")
+      }
+      Some(
+        Insert(
+          layer~,
+          name=record.text(2),
+          position=record.point(10),
+          scale~,
+          rotation=record.number_or(50, 0),
+        ),
+      )
+    }
     "LWPOLYLINE" => Some(read_polyline(record, layer))
     "LINE" => Some(Line(layer~, start=record.point(10), end=record.point(11)))
     "CIRCLE" | "ARC" => {

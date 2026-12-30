@@ -1,6 +1,9 @@
 ///|
 pub(all) suberror DxfError {
   InvalidDxf(Int32, String)
+  MissingBlock(String)
+  RecursiveBlock(String)
+  ExpansionLimit(String)
 }
 
 ///|
