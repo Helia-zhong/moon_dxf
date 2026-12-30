@@ -5,8 +5,84 @@ package "Helia-zhong/moon_dxf"
 pub fn looks_like_dxf(String) -> Bool
 
 // Errors
+pub(all) suberror DxfError {
+  InvalidDxf(Int32, String)
+}
 
 // Types and methods
+#derive(Eq)
+pub(all) struct DxfBlock {
+  name : String
+  base : Point2D
+  entities : Array[DxfEntity]
+}
+
+#derive(Eq)
+pub(all) struct DxfDocument {
+  header : DxfHeader
+  layers : Array[DxfLayer]
+  blocks : Array[DxfBlock]
+  entities : Array[DxfEntity]
+}
+pub fn DxfDocument::new() -> Self
+
+#derive(Eq)
+pub(all) enum DxfEntity {
+  Line(layer~ : String, start~ : Point2D, end~ : Point2D)
+  Circle(layer~ : String, center~ : Point2D, radius~ : Double)
+  Arc(layer~ : String, center~ : Point2D, radius~ : Double, start_angle~ : Double, end_angle~ : Double)
+  LwPolyline(layer~ : String, vertices~ : Array[Vertex], closed~ : Bool)
+  Text(layer~ : String, position~ : Point2D, content~ : String, height~ : Double, rotation~ : Double)
+  Insert(layer~ : String, name~ : String, position~ : Point2D, scale~ : Point2D, rotation~ : Double)
+}
+pub fn DxfEntity::layer(Self) -> String
+
+#derive(Eq)
+pub(all) struct DxfHeader {
+  insunits : Int32?
+  extmin : Point2D?
+  extmax : Point2D?
+}
+
+#derive(Eq)
+pub(all) struct DxfLayer {
+  name : String
+  color_index : Int32
+  is_on : Bool
+}
+
+#derive(Eq)
+pub(all) struct GroupCodePair {
+  code : Int32
+  value : GroupValue
+  line : Int32
+}
+
+#derive(Eq)
+pub(all) enum GroupValue {
+  Integer(Int32)
+  Long(Int64)
+  Real(Double)
+  Str(String)
+}
+
+type Lexer
+pub fn Lexer::from_lines(Iter[StringView]) -> Self
+pub fn Lexer::new(String) -> Self
+pub fn Lexer::next(Self) -> GroupCodePair? raise DxfError
+
+#derive(Eq)
+pub(all) struct Point2D {
+  x : Double
+  y : Double
+}
+pub fn Point2D::new(Double, Double) -> Self
+
+#derive(Eq)
+pub(all) struct Vertex {
+  point : Point2D
+  bulge : Double
+}
 
 // Type aliases
 
