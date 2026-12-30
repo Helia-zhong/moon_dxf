@@ -1,0 +1,10 @@
+{
+  "name": "Helia-zhong/moon_dxf",
+  "version": "0.1.0",
+  "source": "src",
+  "readme": "README.md",
+  "repository": "https://github.com/Helia-zhong/moon_dxf",
+  "license": "MIT",
+  "description": "ASCII DXF parsing and 2D geometry in pure MoonBit",
+  "note": "Compatibility metadata; moon.mod is authoritative for current MoonBit."
+}
