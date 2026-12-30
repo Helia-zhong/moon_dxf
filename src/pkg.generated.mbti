@@ -8,6 +8,8 @@ pub fn parse(String) -> DxfDocument raise DxfError
 
 pub fn polyline_points(Array[Vertex], closed~ : Bool) -> Array[Point2D]
 
+pub fn segments_intersect(Point2D, Point2D, Point2D, Point2D, tolerance? : Double) -> Bool
+
 // Errors
 pub(all) suberror DxfError {
   InvalidDxf(Int32, String)
@@ -17,6 +19,12 @@ pub(all) suberror DxfError {
 }
 
 // Types and methods
+#derive(Eq)
+pub(all) struct AABB {
+  min : Point2D
+  max : Point2D
+}
+
 #derive(Eq)
 pub(all) struct Affine2D {
   a : Double
@@ -45,7 +53,9 @@ pub(all) struct DxfDocument {
   entities : Array[DxfEntity]
 }
 pub fn DxfDocument::expand(Self) -> Array[PlacedEntity] raise DxfError
+pub fn DxfDocument::geometry(Self) -> Geometry raise DxfError
 pub fn DxfDocument::new() -> Self
+pub fn DxfDocument::open_endpoints(Self, tolerance? : Double) -> Array[Point2D] raise DxfError
 
 #derive(Eq)
 pub(all) enum DxfEntity {
@@ -70,6 +80,12 @@ pub(all) struct DxfLayer {
   name : String
   color_index : Int32
   is_on : Bool
+}
+
+pub struct Geometry {
+  bounds : AABB?
+  by_layer : Map[String, AABB]
+  total_length : Double
 }
 
 #derive(Eq)
@@ -104,6 +120,7 @@ pub(all) struct Point2D {
   x : Double
   y : Double
 }
+pub fn Point2D::distance(Self, Self) -> Double
 pub fn Point2D::new(Double, Double) -> Self
 
 #derive(Eq)
