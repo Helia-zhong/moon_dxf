@@ -17,6 +17,14 @@ fn Record::get(self : Record, code : Int32) -> GroupValue? {
 }
 
 ///|
+fn Record::text(self : Record, code : Int32) -> String raise DxfError {
+  guard self.get(code) is Some(Str(s)) else {
+    raise InvalidDxf(self.line, "\{self.kind}: missing string group \{code}")
+  }
+  s
+}
+
+///|
 fn Record::integer(self : Record, code : Int32) -> Int32 raise DxfError {
   guard self.get(code) is Some(Integer(n)) else {
     raise InvalidDxf(self.line, "\{self.kind}: missing integer group \{code}")
@@ -113,6 +121,7 @@ pub fn parse(source : String) -> DxfDocument raise DxfError {
     }
     match section.trim() {
       "HEADER" => header = read_header(lexer, header)
+      "TABLES" => read_layers(lexer, doc.layers)
       _ => lexer.records(section, _ => ())
     }
   }
