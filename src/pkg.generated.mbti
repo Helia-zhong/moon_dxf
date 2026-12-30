@@ -6,6 +6,8 @@ pub fn looks_like_dxf(String) -> Bool
 
 pub fn parse(String) -> DxfDocument raise DxfError
 
+pub fn polyline_points(Array[Vertex], closed~ : Bool) -> Array[Point2D]
+
 // Errors
 pub(all) suberror DxfError {
   InvalidDxf(Int32, String)

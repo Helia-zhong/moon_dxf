@@ -14,6 +14,7 @@ fn read_entity(record : Record) -> DxfEntity? raise DxfError {
     _ => "0"
   }
   match record.kind {
+    "LWPOLYLINE" => Some(read_polyline(record, layer))
     "LINE" => Some(Line(layer~, start=record.point(10), end=record.point(11)))
     "CIRCLE" | "ARC" => {
       let center = record.point(10)
