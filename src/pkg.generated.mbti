@@ -4,6 +4,8 @@ package "Helia-zhong/moon_dxf"
 // Values
 pub fn looks_like_dxf(String) -> Bool
 
+pub fn parse(String) -> DxfDocument raise DxfError
+
 // Errors
 pub(all) suberror DxfError {
   InvalidDxf(Int32, String)
