@@ -122,6 +122,12 @@ pub fn parse(source : String) -> DxfDocument raise DxfError {
     match section.trim() {
       "HEADER" => header = read_header(lexer, header)
       "TABLES" => read_layers(lexer, doc.layers)
+      "ENTITIES" =>
+        lexer.records("ENTITIES", record => {
+          if read_entity(record) is Some(entity) {
+            doc.entities.push(entity)
+          }
+        })
       _ => lexer.records(section, _ => ())
     }
   }
